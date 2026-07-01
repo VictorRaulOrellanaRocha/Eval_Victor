@@ -1,0 +1,387 @@
+/* =========================================================
+   BITÁCORA DE CRIATURAS DEL FOLCLORE CHILENO
+   Paleta:
+   --tinta      #0B1E1C  fondo nocturno (verde-negro musgo)
+   --hueso      #F4EBD9  crema luna, texto principal sobre fondo oscuro
+   --musgo      #3F6B4C  verde bosque, acentos secundarios
+   --ambar      #C9713A  advertencia / error
+   --niebla     #7A93A0  texto secundario
+   --fuego-fatuo#B7D66B  acento signature (glow)
+   ========================================================= */
+
+:root {
+  --tinta: #0B1E1C;
+  --tinta-suave: #122824;
+  --hueso: #F4EBD9;
+  --musgo: #3F6B4C;
+  --ambar: #C9713A;
+  --niebla: #7A93A0;
+  --fuego-fatuo: #B7D66B;
+
+  --fuente-display: 'Playfair Display', serif;
+  --fuente-cuerpo: 'Inter', system-ui, sans-serif;
+  --fuente-mono: 'JetBrains Mono', monospace;
+
+  --radio: 10px;
+  --sombra: 0 12px 30px rgba(0,0,0,0.45);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(63,107,76,0.25), transparent 55%),
+    radial-gradient(ellipse at 80% 10%, rgba(183,214,107,0.08), transparent 45%),
+    var(--tinta);
+  color: var(--hueso);
+  font-family: var(--fuente-cuerpo);
+  line-height: 1.55;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Niebla animada de fondo — elemento signature */
+.fog {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: repeating-linear-gradient(
+    100deg,
+    transparent 0,
+    rgba(244,235,217,0.02) 40px,
+    transparent 90px
+  );
+  animation: derivar 40s linear infinite;
+}
+@keyframes derivar {
+  from { background-position: 0 0; }
+  to   { background-position: 1200px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fog { animation: none; }
+}
+
+a { color: var(--fuego-fatuo); }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: relative;
+  z-index: 1;
+  padding: 64px 24px 48px;
+  border-bottom: 1px solid rgba(244,235,217,0.12);
+}
+.header-inner { max-width: 880px; margin: 0 auto; }
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fuego-fatuo);
+  margin-bottom: 14px;
+}
+
+.site-header h1 {
+  font-family: var(--fuente-display);
+  font-weight: 900;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  margin: 0 0 16px;
+  color: var(--hueso);
+  text-shadow: 0 2px 24px rgba(183,214,107,0.15);
+}
+
+.subtitle {
+  color: var(--niebla);
+  font-size: 1.05rem;
+  max-width: 640px;
+  margin: 0;
+}
+
+/* ---------- Layout principal ---------- */
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media (min-width: 900px) {
+  main { grid-template-columns: 1.05fr 1fr; align-items: start; }
+}
+
+.panel {
+  background: var(--tinta-suave);
+  border: 1px solid rgba(244,235,217,0.08);
+  border-radius: var(--radio);
+  padding: 28px;
+  box-shadow: var(--sombra);
+}
+
+.panel h2 {
+  font-family: var(--fuente-display);
+  font-size: 1.4rem;
+  margin: 0 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.signature-mark {
+  color: var(--fuego-fatuo);
+  font-size: 1.1rem;
+}
+
+/* ---------- Formulario ---------- */
+form { display: grid; gap: 18px; grid-template-columns: 1fr; }
+
+@media (min-width: 560px) {
+  form { grid-template-columns: 1fr 1fr; }
+  .campo-ancho { grid-column: 1 / -1; }
+}
+
+.campo { display: flex; flex-direction: column; gap: 6px; }
+
+label {
+  font-size: 0.85rem;
+  color: var(--niebla);
+  font-weight: 500;
+}
+
+.contador {
+  font-family: var(--fuente-mono);
+  font-size: 0.72rem;
+  color: var(--niebla);
+}
+
+input[type="text"],
+input[type="date"],
+input[type="email"],
+select,
+textarea {
+  background: rgba(244,235,217,0.04);
+  border: 1px solid rgba(244,235,217,0.18);
+  border-radius: 8px;
+  color: var(--hueso);
+  padding: 11px 12px;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea { resize: vertical; min-height: 88px; }
+
+input::placeholder, textarea::placeholder { color: rgba(244,235,217,0.35); }
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--fuego-fatuo);
+  box-shadow: 0 0 0 3px rgba(183,214,107,0.18);
+}
+
+/* Estados de validación */
+.campo.valido input,
+.campo.valido select,
+.campo.valido textarea {
+  border-color: var(--musgo);
+}
+.campo.invalido input,
+.campo.invalido select,
+.campo.invalido textarea {
+  border-color: var(--ambar);
+  box-shadow: 0 0 0 3px rgba(201,113,58,0.14);
+}
+
+.error-msg {
+  min-height: 16px;
+  font-size: 0.78rem;
+  color: var(--ambar);
+  font-family: var(--fuente-mono);
+}
+
+/* Control de rango (fear-o-meter) */
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--fuego-fatuo);
+}
+output { color: var(--fuego-fatuo); font-family: var(--fuente-mono); }
+
+.acciones {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-family: var(--fuente-cuerpo);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+}
+.btn:active { transform: translateY(1px); }
+
+.btn-primario {
+  background: var(--fuego-fatuo);
+  color: #14210f;
+}
+.btn-primario:hover { filter: brightness(1.08); }
+.btn-primario:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.btn-secundario {
+  background: transparent;
+  color: var(--niebla);
+  border: 1px solid rgba(244,235,217,0.2);
+}
+.btn-secundario:hover { color: var(--hueso); border-color: var(--hueso); }
+
+/* ---------- Bitácora / lista ---------- */
+.bitacora-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.bitacora-header h2 { margin: 0; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chip {
+  background: rgba(244,235,217,0.06);
+  border: 1px solid rgba(244,235,217,0.14);
+  color: var(--niebla);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-family: var(--fuente-mono);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.chip:hover { color: var(--hueso); }
+.chip.activo {
+  background: var(--fuego-fatuo);
+  color: #14210f;
+  border-color: var(--fuego-fatuo);
+}
+
+.vacio {
+  color: var(--niebla);
+  font-style: italic;
+  font-size: 0.9rem;
+  padding: 24px 0;
+  text-align: center;
+}
+
+.lista-avistamientos {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.tarjeta {
+  background: rgba(244,235,217,0.035);
+  border: 1px solid rgba(244,235,217,0.1);
+  border-left: 4px solid var(--musgo);
+  border-radius: 8px;
+  padding: 16px 18px;
+  display: grid;
+  gap: 8px;
+  animation: aparecer 0.3s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.tarjeta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.tarjeta-criatura {
+  font-family: var(--fuente-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--fuego-fatuo);
+}
+
+.tarjeta-meta {
+  font-family: var(--fuente-mono);
+  font-size: 0.74rem;
+  color: var(--niebla);
+}
+
+.tarjeta-desc {
+  font-size: 0.9rem;
+  color: var(--hueso);
+  opacity: 0.9;
+}
+
+.tarjeta-terror {
+  font-family: var(--fuente-mono);
+  font-size: 0.74rem;
+  color: var(--ambar);
+}
+
+.btn-eliminar {
+  background: transparent;
+  border: 1px solid rgba(201,113,58,0.4);
+  color: var(--ambar);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  font-family: var(--fuente-mono);
+  white-space: nowrap;
+}
+.btn-eliminar:hover { background: rgba(201,113,58,0.15); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 24px;
+  color: var(--niebla);
+  font-size: 0.78rem;
+  border-top: 1px solid rgba(244,235,217,0.08);
+}
+
+/* ---------- Accesibilidad: foco visible ---------- */
+a:focus-visible, button:focus-visible, .chip:focus-visible {
+  outline: 2px solid var(--fuego-fatuo);
+  outline-offset: 2px;
+}
+
+/* ---------- Responsive extra: pantallas pequeñas ---------- */
+@media (max-width: 420px) {
+  .site-header { padding: 48px 16px 32px; }
+  main { padding: 32px 16px 56px; }
+  .panel { padding: 20px; }
+  .acciones { flex-direction: column; }
+  .btn { width: 100%; }
+}
