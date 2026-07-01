@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitácora de Criaturas del Folclore Chileno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="fog" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="eyebrow">Registro nocturno · zona sur de Chile</span>
+      <h1>Bitácora de Criaturas del Folclore Chileno</h1>
+      <p class="subtitle">Un cuaderno de campo para documentar avistamientos de Trauco, Pincoya, Chupacabra, Imbunche, Caleuche y otras presencias de la tradición oral chilena.</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sección formulario -->
+    <section class="panel form-panel" aria-labelledby="form-titulo">
+      <h2 id="form-titulo"><span class="signature-mark">✎</span> Nuevo avistamiento</h2>
+
+      <form id="form-avistamiento" novalidate>
+
+        <div class="campo">
+          <label for="testigo">Nombre del testigo</label>
+          <input type="text" id="testigo" name="testigo" placeholder="Ej: Rosa Huenulao" autocomplete="off">
+          <span class="error-msg" id="error-testigo"></span>
+        </div>
+
+        <div class="campo">
+          <label for="criatura">Criatura avistada</label>
+          <select id="criatura" name="criatura">
+            <option value="">— Selecciona una criatura —</option>
+            <option value="trauco">Trauco</option>
+            <option value="pincoya">Pincoya</option>
+            <option value="imbunche">Imbunche</option>
+            <option value="caleuche">Caleuche</option>
+            <option value="chupacabra">Chupacabra</option>
+            <option value="basilisco">Basilisco de Chillán</option>
+            <option value="otro">Otro / No identificado</option>
+          </select>
+          <span class="error-msg" id="error-criatura"></span>
+        </div>
+
+        <div class="campo">
+          <label for="lugar">Lugar del avistamiento</label>
+          <input type="text" id="lugar" name="lugar" placeholder="Ej: Bosque de Chiloé, cerca de Cucao" autocomplete="off">
+          <span class="error-msg" id="error-lugar"></span>
+        </div>
+
+        <div class="campo">
+          <label for="fecha">Fecha del avistamiento</label>
+          <input type="date" id="fecha" name="fecha">
+          <span class="error-msg" id="error-fecha"></span>
+        </div>
+
+        <div class="campo">
+          <label for="email">Email de contacto</label>
+          <input type="text" id="email" name="email" placeholder="testigo@correo.cl" autocomplete="off">
+          <span class="error-msg" id="error-email"></span>
+        </div>
+
+        <div class="campo">
+          <label for="email2">Confirmar email</label>
+          <input type="text" id="email2" name="email2" placeholder="Repite el correo" autocomplete="off">
+          <span class="error-msg" id="error-email2"></span>
+        </div>
+
+        <div class="campo campo-ancho">
+          <label for="descripcion">Descripción del encuentro <span class="contador" id="contador-desc">0/20</span></label>
+          <textarea id="descripcion" name="descripcion" rows="4" placeholder="Describe qué viste, sonidos, olores, cuánto duró el encuentro..."></textarea>
+          <span class="error-msg" id="error-descripcion"></span>
+        </div>
+
+        <div class="campo campo-ancho">
+          <label for="terror">Nivel de miedo experimentado: <output id="terror-valor">5</output>/10</label>
+          <input type="range" id="terror" name="terror" min="1" max="10" value="5">
+        </div>
+
+        <div class="acciones">
+          <button type="submit" class="btn btn-primario">Registrar avistamiento</button>
+          <button type="reset" class="btn btn-secundario" id="btn-limpiar">Limpiar formulario</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Sección bitácora -->
+    <section class="panel bitacora-panel" aria-labelledby="bitacora-titulo">
+      <div class="bitacora-header">
+        <h2 id="bitacora-titulo"><span class="signature-mark">🕯</span> Bitácora registrada</h2>
+        <div class="filtros" id="filtros">
+          <button class="chip activo" data-filtro="todos">Todos</button>
+        </div>
+      </div>
+      <p class="vacio" id="mensaje-vacio">Aún no hay avistamientos registrados. Esta noche está tranquila... por ahora.</p>
+      <ul class="lista-avistamientos" id="lista-avistamientos"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Programación Web · Evaluación Final Unidad III · Proyecto: Bitácora de Criaturas del Folclore Chileno</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
