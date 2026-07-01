@@ -36,11 +36,10 @@ desarrollo frontend.
 bitacora-criptidos/
 ├── index.html          # Maqueta principal
 ├── css/
-│   └── style.css        # Presentación (paleta, tipografía, responsive)
+│   └── style.css        # Presentación 
 ├── js/
 │   └── script.js         # Comportamiento (DOM, eventos, validación, LocalStorage)
-├── capturas/             # Evidencias de ejecución (agregar pantallazos aquí)
-├── MANUAL.md             # Manual de construcción y flujo de commits/GitHub
+├── capturas/             # Evidencias de ejecución 
 └── README.md
 ```
 
@@ -49,17 +48,11 @@ bitacora-criptidos/
 No requiere instalación ni dependencias.
 
 1. Descarga o clona el repositorio.
-2. Abre `index.html` directamente en el navegador (doble clic), **o** sirve la carpeta con un
-   servidor local simple, por ejemplo:
-   ```bash
-   npx serve .
-   # o
-   python3 -m http.server 8080
-   ```
+2. Abre `index.html` directamente en el navegador 
 3. Completa el formulario de "Nuevo avistamiento" y presiona **Registrar avistamiento**.
 4. Los registros quedan guardados en `localStorage`: si recargas la página o cierras el navegador,
    la bitácora se mantiene.
-5. Usa los filtros ("chips") sobre la lista para ver solo los avistamientos de una criatura.
+5. Usa los filtros  sobre la lista para ver solo los avistamientos de una criatura.
 
 ## 🧪 Validaciones implementadas
 
@@ -75,14 +68,12 @@ No requiere instalación ni dependencias.
 
 ## 🖼️ Evidencias
 
-> Reemplaza estas referencias por tus propios pantallazos dentro de `capturas/` antes de entregar.
 
-- `capturas/01-formulario-vacio.png` — Vista inicial del formulario.
+
+- `capturas/01-formulario_vacio.png` — Vista inicial del formulario.
 - `capturas/02-validaciones.png` — Formulario con errores mostrando feedback visual.
 - `capturas/03-registro-exitoso.png` — Tarjeta creada dinámicamente en la bitácora.
 - `capturas/04-localstorage.png` — DevTools → Application → Local Storage mostrando los datos guardados.
-- `capturas/05-responsive-mobile.png` — Vista en tamaño de pantalla móvil.
-- `capturas/06-consola-sin-errores.png` — DevTools → Console sin errores críticos.
 
 ## 💬 Preguntas de cierre
 
@@ -102,7 +93,4 @@ Agregaría edición de registros existentes (no solo creación y eliminación) y
 la bitácora como archivo `.json`, para poder respaldar o compartir los avistamientos entre dispositivos
 sin depender únicamente de `localStorage`.
 
-## 🔧 Manual de construcción y flujo de Git/GitHub
 
-Ver [`MANUAL.md`](./MANUAL.md) para el paso a paso completo de cómo se construyó esta evaluación,
-el detalle de cada commit y cómo subir el repositorio a GitHub.
